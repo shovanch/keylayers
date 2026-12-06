@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Songs are personal (and often copyrighted): keep them out of git,
+# except the reference example.
+songs/*
+!songs/.gitkeep
+!songs/example-*/

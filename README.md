@@ -26,7 +26,7 @@ You get a table of your songs showing which versions each one has, and a menu wi
 
 ## Files
 
-Each song gets its own folder. The original score can have any name:
+Each song gets its own folder. The original score can have any name. `songs/example-bach-invention-4/` is a complete example: Bach's Invention No. 4 (public domain; the MusicXML is from pianoplayer's repo) with all three versions already built, so you can open them and see what you'll get.
 
 ```
 songs/the-scientist/
@@ -37,6 +37,8 @@ songs/the-scientist/
 ```
 
 Every version is built from the original, so going back a step just means opening a file with less on it. I'd go note names + fingerings, then fingerings, then the original. If you'd rather work out the fingering yourself, start from the note-names version instead.
+
+Everything in `songs/` except folders starting with `example-` is gitignored, so your own scores stay on your machine.
 
 Note names (C, F♯, B♭…) go above each staff as tagged lyrics, so they never mix with the song's real lyrics. A chord gets one name per note, stacked with the highest on top. The held-over half of a tied note isn't labelled a second time.
 
