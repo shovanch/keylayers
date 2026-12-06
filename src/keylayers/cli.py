@@ -33,6 +33,15 @@ VARIANT_LABELS = {
     "fingered": "fingerings",
 }
 HAND_SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL"]
+HAND_SIZE_HINTS = {
+    "XXS": "~7 cm span  (very small child)",
+    "XS": "~10 cm span (child)",
+    "S": "~13 cm span (small hand, < octave)",
+    "M": "~17 cm span (compact octave, default)",
+    "L": "~21 cm span (full adult span / 9th)",
+    "XL": "~23 cm span (large hand / 10th)",
+    "XXL": "~25 cm span (very large hand)",
+}
 MUSESCORE_BINS = ["mscore", "musescore", "mscore4portable", "musescore4", "MuseScore4", "mscore3", "musescore3"]
 
 
@@ -126,8 +135,22 @@ def newer(out: Path, src: Path) -> bool:
     return out.exists() and out.stat().st_mtime >= src.stat().st_mtime
 
 
+def is_partial_meta(meta: dict | None) -> bool:
+    if not meta:
+        return False
+    return bool(meta.get("measures")) or meta.get("hands", "both") != "both"
+
+
+def variant_meta(song_dir: Path, key: str) -> dict | None:
+    from .annotate import read_build_meta
+
+    return read_build_meta(variant_path(song_dir, key))
+
+
 def variant_state(song_dir: Path) -> dict[str, str]:
-    """For each variant: 'ok', 'stale' (older than what it is built from) or 'missing'."""
+    """For each variant: 'ok', 'partial', 'stale' (older than what it is built from) or 'missing'."""
+    from .annotate import read_build_meta
+
     raw = find_raw(song_dir)
     fingered = variant_path(song_dir, "fingered")
     built_from = {"note-names": raw, "fingered": raw, "note-names-fingered": fingered}
@@ -138,21 +161,33 @@ def variant_state(song_dir: Path) -> dict[str, str]:
             state[key] = "missing"
         elif key == "note-names-fingered" and not newer(fingered, raw):
             state[key] = "stale"
+        elif not newer(p, built_from[key]):
+            state[key] = "stale"
+        elif key in ("fingered", "note-names-fingered") and is_partial_meta(read_build_meta(p)):
+            state[key] = "partial"
         else:
-            state[key] = "ok" if newer(p, built_from[key]) else "stale"
+            state[key] = "ok"
     return state
 
 
-def run_pianoplayer(src: Path, out: Path, args: argparse.Namespace, extra: list[str], tmpdir: Path) -> tuple[int, int]:
-    """Run pianoplayer on src and write out. Returns (fingerings, fingerings carried forward)."""
-    from .annotate import finish_output, load, prepare_input
+def run_pianoplayer(
+    src: Path,
+    out: Path,
+    args: argparse.Namespace,
+    extra: list[str],
+    tmpdir: Path,
+) -> tuple[int, int, list[str]]:
+    """Run pianoplayer on normalized src, map fingerings back onto src, validate, and write out.
+    Returns (fingerings, fingerings carried forward, validation warning lines)."""
+    from .annotate import finish_output, format_validation_summary, prepare_input
 
-    tmp_out = tmpdir / out.name
+    sparse_fing = bool(getattr(args, "sparse_fingerings", False) or getattr(args, "sparse", False))
+    tmp_solved = tmpdir / ("solved-" + out.name)
+    tmp_final = tmpdir / out.name
     prepared = tmpdir / "in" / (src.stem + ".musicxml")
     prepared.parent.mkdir(exist_ok=True)
     carried = prepare_input(src, prepared)
-    expected_notes = sum(1 for _ in load(prepared)[1].getroot().iter("note"))
-    cmd = [pianoplayer_exe(), str(prepared), "-o", str(tmp_out)]
+    cmd = [pianoplayer_exe(), str(prepared), "-o", str(tmp_solved)]
     if args.hand_size:
         cmd += ["--hand-size", args.hand_size]
     if args.right_only:
@@ -166,42 +201,94 @@ def run_pianoplayer(src: Path, out: Path, args: argparse.Namespace, extra: list[
     res = subprocess.run(cmd, cwd=tmpdir)
     if res.returncode != 0:
         raise SongError(f"pianoplayer exited with code {res.returncode}")
-    if not tmp_out.exists():
+    if not tmp_solved.exists():
         raise SongError("pianoplayer finished but wrote no output")
-    finish_output(tmp_out, carried, expected_notes)
-    n = tmp_out.read_text(encoding="utf-8", errors="replace").count("<fingering")
+
+    hands = "right" if args.right_only else ("left" if args.left_only else "both")
+    meta = {
+        "hand_size": args.hand_size or "M",
+        "hands": hands,
+        "measures": args.measures,
+        "sparse_fingerings": sparse_fing,
+        "extra": extra,
+    }
+    n, issues = finish_output(
+        src,
+        tmp_solved,
+        tmp_final,
+        hand_size=args.hand_size or "M",
+        sparse=sparse_fing,
+        right_only=args.right_only,
+        left_only=args.left_only,
+        max_measures=args.measures,
+        meta=meta,
+    )
     if n == 0:
         raise SongError("output contains no fingerings (check the score has piano staves)")
-    shutil.move(str(tmp_out), out)
-    return n, len(carried)
+    shutil.move(str(tmp_final), out)
+    return n, len(carried), format_validation_summary(issues)
 
 
 def build_song(song_dir: Path, args: argparse.Namespace, extra: list[str]) -> list[str]:
-    """Bring every variant of one song up to date. Returns one message per file written."""
-    from .annotate import write_note_names
+    """Bring every variant of one song up to date. Returns one message per file written (plus any warnings)."""
+    from .annotate import read_build_meta, write_note_names
 
     raw = find_raw(song_dir)
     names_out = variant_path(song_dir, "note-names")
     fing_out = variant_path(song_dir, "fingered")
     both_out = variant_path(song_dir, "note-names-fingered")
+    sparse_names = bool(getattr(args, "sparse_names", False) or getattr(args, "sparse", False))
+    sparse_fing = bool(getattr(args, "sparse_fingerings", False) or getattr(args, "sparse", False))
     msgs = []
+
     with tempfile.TemporaryDirectory() as td:
         tmpdir = Path(td)
         src = convert_musescore(raw, tmpdir) if raw.suffix.lower() in {".mscz", ".mscx"} else raw
 
-        if args.force or not newer(names_out, raw):
-            n = write_note_names(src, names_out)
-            msgs.append(f"wrote {names_out.name} ({n} note names)")
+        names_meta = read_build_meta(names_out)
+        names_mode_changed = names_meta is not None and bool(names_meta.get("sparse_names", False)) != sparse_names
+        if args.force or not newer(names_out, raw) or names_mode_changed or (sparse_names and names_meta is None):
+            n = write_note_names(
+                src,
+                names_out,
+                sparse=sparse_names,
+                strip_fingerings=True,
+                meta={"sparse_names": sparse_names},
+            )
+            tag = ", sparse" if sparse_names else ""
+            msgs.append(f"wrote {names_out.name} ({n} note names{tag})")
 
-        # Changing fingering options means the existing fingered file no longer matches: rebuild it.
-        fingering_opts = bool(args.hand_size or args.right_only or args.left_only or args.measures or extra)
-        if not args.names_only and (args.force or fingering_opts or not newer(fing_out, raw)):
-            n, carried = run_pianoplayer(src, fing_out, args, extra, tmpdir)
-            note = f", {carried} carried forward from written fingerings" if carried else ""
-            msgs.append(f"wrote {fing_out.name} ({n} fingerings{note})")
+        # Changing fingering options or replacing a previous partial preview rebuilds fingered.
+        fing_meta = read_build_meta(fing_out)
+        fing_mode_changed = fing_meta is not None and bool(fing_meta.get("sparse_fingerings", False)) != sparse_fing
+        fing_was_partial = is_partial_meta(fing_meta) and not (args.right_only or args.left_only or args.measures)
+        fingering_opts = bool(
+            args.hand_size or args.right_only or args.left_only or args.measures or sparse_fing or extra
+        )
+        if not args.names_only and (
+            args.force
+            or fingering_opts
+            or fing_mode_changed
+            or fing_was_partial
+            or not newer(fing_out, raw)
+        ):
+            n, carried, warnings = run_pianoplayer(src, fing_out, args, extra, tmpdir)
+            parts_note = [f"{n} fingerings"]
+            if sparse_fing:
+                parts_note.append("sparse")
+            if carried:
+                parts_note.append(f"{carried} carried forward from written fingerings")
+            msgs.append(f"wrote {fing_out.name} ({', '.join(parts_note)})")
+            msgs.extend(warnings)
 
-        if newer(fing_out, raw) and (args.force or not newer(both_out, fing_out) or both_out.stat().st_mtime < fing_out.stat().st_mtime):
-            n = write_note_names(fing_out, both_out)
+        both_meta = read_build_meta(both_out)
+        both_mode_changed = both_meta is not None and bool(both_meta.get("sparse_names", False)) != sparse_names
+        if newer(fing_out, raw) and (
+            args.force or not newer(both_out, fing_out) or both_mode_changed or (sparse_names and both_meta is None)
+        ):
+            cur_fing_meta = read_build_meta(fing_out) or {}
+            combined_meta = {**cur_fing_meta, "sparse_names": sparse_names}
+            write_note_names(fing_out, both_out, sparse=sparse_names, strip_fingerings=False, meta=combined_meta)
             msgs.append(f"wrote {both_out.name}")
     return msgs or ["up to date (use -f to rebuild)"]
 
@@ -224,6 +311,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-a", "--all", action="store_true", help="process every song without the interactive menu")
     p.add_argument("-f", "--force", action="store_true", help="rebuild even if outputs are newer than the score")
     p.add_argument("--names-only", action="store_true", help="only write the note-names version (skips pianoplayer, fast)")
+    p.add_argument("--sparse", action="store_true", help="editorial mode for both note names (landmarks) and fingerings (shifts/chords)")
+    p.add_argument("--sparse-names", action="store_true", help="only label landmark notes (phrase starts, ledger lines, accidentals, leaps, new chords)")
+    p.add_argument("--sparse-fingerings", action="store_true", help="hide redundant consecutive stepwise fingerings (keep shifts, crossings, chords, anchors)")
     p.add_argument("--hand-size", choices=HAND_SIZES, type=str.upper, help="hand size preset (pianoplayer default: M)")
     p.add_argument("-r", "--right-only", action="store_true", help="right hand fingering only")
     p.add_argument("-l", "--left-only", action="store_true", help="left hand fingering only")

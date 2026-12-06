@@ -1,4 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<!-- keylayers: {"extra": [], "hand_size": "M", "hands": "both", "measures": null, "sparse_fingerings": false} -->
 <score-partwise version="4.0">
   <work>
     <work-title>Invention No. 4 in D minor, BWV 775</work-title>
@@ -1090,7 +1092,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>5</fingering></technical></notations>
+        </notations>
       </note>
     </measure>
     
@@ -1108,7 +1110,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>5</fingering></technical></notations>
+        </notations>
       </note>
     </measure>
     
@@ -4529,7 +4531,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
+        </notations>
       </note>
     </measure>
     
@@ -4547,7 +4549,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
+        </notations>
       </note>
     </measure>
     
@@ -4565,7 +4567,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
+        </notations>
       </note>
     </measure>
     
@@ -4583,7 +4585,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
+        </notations>
       </note>
     </measure>
     

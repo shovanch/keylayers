@@ -1,4 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<!-- keylayers: {"extra": [], "hand_size": "M", "hands": "both", "measures": null, "sparse_fingerings": false, "sparse_names": false} -->
 <score-partwise version="4.0">
   <work>
     <work-title>Invention No. 4 in D minor, BWV 775</work-title>
@@ -1090,8 +1092,8 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>5</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+        </notations>
+      </note>
     </measure>
     
     <measure implicit="no" number="21">
@@ -1108,8 +1110,8 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>5</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+        </notations>
+      </note>
     </measure>
     
     <measure implicit="no" number="22">
@@ -3103,7 +3105,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -3114,7 +3116,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3125,7 +3127,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3136,7 +3138,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3147,7 +3149,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3159,7 +3161,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="4">
@@ -3175,7 +3177,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C♯</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3187,7 +3189,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3198,7 +3200,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3209,7 +3211,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3220,7 +3222,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -3231,7 +3233,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="5">
@@ -3244,7 +3246,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3254,7 +3256,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3264,7 +3266,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="6">
@@ -3277,7 +3279,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3287,7 +3289,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3299,7 +3301,7 @@
         <accidental>sharp</accidental>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C♯</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C♯</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="7">
@@ -3312,7 +3314,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3322,7 +3324,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3332,7 +3334,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="8">
@@ -3345,7 +3347,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3355,7 +3357,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3366,7 +3368,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="9">
@@ -3379,7 +3381,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3389,7 +3391,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -3399,7 +3401,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="10">
@@ -3412,7 +3414,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3422,7 +3424,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3432,7 +3434,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="11">
@@ -3447,7 +3449,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3458,7 +3460,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3469,7 +3471,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3481,7 +3483,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3492,7 +3494,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3503,7 +3505,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="12">
@@ -3517,7 +3519,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3528,7 +3530,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3539,7 +3541,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3551,7 +3553,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3562,7 +3564,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3573,7 +3575,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="13">
@@ -3587,7 +3589,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3598,7 +3600,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3609,7 +3611,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3620,7 +3622,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3632,7 +3634,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3643,7 +3645,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="14">
@@ -3657,7 +3659,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3668,7 +3670,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3680,7 +3682,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3691,7 +3693,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3702,7 +3704,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3713,7 +3715,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="15">
@@ -3727,7 +3729,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3738,7 +3740,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3749,7 +3751,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -3760,7 +3762,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3771,7 +3773,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3782,7 +3784,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="16">
@@ -3796,7 +3798,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3807,7 +3809,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -3818,7 +3820,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -3829,7 +3831,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3840,7 +3842,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3851,7 +3853,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="17">
@@ -3865,7 +3867,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3877,7 +3879,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3887,7 +3889,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3897,7 +3899,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="18">
@@ -3911,7 +3913,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -3922,7 +3924,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -3933,7 +3935,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -3945,7 +3947,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -3956,7 +3958,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3967,7 +3969,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="19">
@@ -3981,7 +3983,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -3992,7 +3994,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4003,7 +4005,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4015,7 +4017,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4026,7 +4028,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4037,7 +4039,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="20">
@@ -4051,7 +4053,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4063,7 +4065,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4074,7 +4076,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4085,7 +4087,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4096,7 +4098,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -4107,7 +4109,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="21">
@@ -4121,7 +4123,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -4132,7 +4134,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4143,7 +4145,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4154,7 +4156,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4165,7 +4167,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4177,7 +4179,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="22">
@@ -4191,7 +4193,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4203,7 +4205,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4214,7 +4216,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4225,7 +4227,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4237,7 +4239,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4248,7 +4250,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="23">
@@ -4261,7 +4263,7 @@
         <duration>5040</duration>
         <type>eighth</type>
         <accidental>sharp</accidental>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F♯</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F♯</text></lyric></note>
       <note>
         <rest />
         <duration>10080</duration>
@@ -4280,7 +4282,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4291,7 +4293,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4303,7 +4305,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4314,7 +4316,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4325,7 +4327,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4337,7 +4339,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="25">
@@ -4348,7 +4350,7 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note>
         <rest />
         <duration>10080</duration>
@@ -4366,7 +4368,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -4376,7 +4378,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4386,7 +4388,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="27">
@@ -4401,7 +4403,7 @@
         <accidental>natural</accidental>
         <stem>up</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4413,7 +4415,7 @@
         <accidental>sharp</accidental>
         <stem>up</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G♯</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4423,7 +4425,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="28">
@@ -4437,7 +4439,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4450,7 +4452,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G♯</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4461,7 +4463,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4474,7 +4476,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4485,7 +4487,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4496,7 +4498,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="29">
@@ -4512,7 +4514,7 @@
         <notations>
           <tied type="start" />
         <technical><fingering>1</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="30">
@@ -4529,8 +4531,8 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+        </notations>
+      </note>
     </measure>
     
     <measure implicit="no" number="31">
@@ -4547,8 +4549,8 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+        </notations>
+      </note>
     </measure>
     
     <measure implicit="no" number="32">
@@ -4565,8 +4567,8 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+        </notations>
+      </note>
     </measure>
     
     <measure implicit="no" number="33">
@@ -4583,8 +4585,8 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        <technical><fingering>1</fingering></technical></notations>
-      <lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+        </notations>
+      </note>
     </measure>
     
     <measure implicit="no" number="34">
@@ -4611,7 +4613,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4621,7 +4623,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="35">
@@ -4634,7 +4636,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4646,7 +4648,7 @@
         <accidental>natural</accidental>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4656,7 +4658,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="36">
@@ -4669,7 +4671,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4679,7 +4681,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -4689,7 +4691,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="37">
@@ -4702,7 +4704,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4712,7 +4714,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4722,7 +4724,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="38">
@@ -4736,7 +4738,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4747,7 +4749,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4759,7 +4761,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4770,7 +4772,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4781,7 +4783,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4794,7 +4796,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E♭</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="39">
@@ -4810,7 +4812,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F♯</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -4823,7 +4825,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -4834,7 +4836,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4845,7 +4847,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4857,7 +4859,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4868,7 +4870,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="40">
@@ -4882,7 +4884,7 @@
         <dot />
         <stem>up</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4893,7 +4895,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4904,7 +4906,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4916,7 +4918,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="41">
@@ -4929,7 +4931,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4939,7 +4941,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -4949,7 +4951,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="42">
@@ -4963,7 +4965,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -4974,7 +4976,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -4985,7 +4987,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -4998,7 +5000,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -5011,7 +5013,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C♯</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -5022,7 +5024,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="43">
@@ -5036,7 +5038,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -5047,7 +5049,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -5060,7 +5062,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C♯</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -5073,7 +5075,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5084,7 +5086,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5095,7 +5097,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="44">
@@ -5108,7 +5110,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5118,7 +5120,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>D</step>
@@ -5128,7 +5130,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="45">
@@ -5141,7 +5143,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5151,7 +5153,7 @@
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -5163,7 +5165,7 @@
         <accidental>sharp</accidental>
         <stem>down</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C♯</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C♯</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="46">
@@ -5177,7 +5179,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -5188,7 +5190,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -5199,7 +5201,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5210,7 +5212,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5221,7 +5223,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -5233,7 +5235,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="47">
@@ -5249,7 +5251,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C♯</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C♯</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -5261,7 +5263,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5272,7 +5274,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5283,7 +5285,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -5294,7 +5296,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -5305,7 +5307,7 @@
         <stem>down</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="48">
@@ -5319,7 +5321,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5330,7 +5332,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5340,7 +5342,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5350,7 +5352,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="49">
@@ -5365,7 +5367,7 @@
         <dot />
         <stem>up</stem>
         <beam number="1">begin</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>C</step>
@@ -5376,7 +5378,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>C</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>C</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -5388,7 +5390,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5399,7 +5401,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="50">
@@ -5413,7 +5415,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>B</step>
@@ -5425,7 +5427,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>B♭</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>B♭</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5436,7 +5438,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5447,7 +5449,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>F</step>
@@ -5458,7 +5460,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>E</step>
@@ -5469,7 +5471,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>E</text></lyric></note>
+      <notations><technical><fingering>4</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>E</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="51">
@@ -5483,7 +5485,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
-      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>F</text></lyric></note>
+      <notations><technical><fingering>3</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>F</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>G</step>
@@ -5494,7 +5496,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">end</beam>
-      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>G</text></lyric></note>
+      <notations><technical><fingering>2</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>G</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5504,7 +5506,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">continue</beam>
-      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>1</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
       <note dynamics="141.11">
         <pitch>
           <step>A</step>
@@ -5514,7 +5516,7 @@
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>A</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>A</text></lyric></note>
     </measure>
     
     <measure implicit="no" number="52">
@@ -5526,7 +5528,7 @@
         <duration>15120</duration>
         <type>quarter</type>
         <dot />
-      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="above"><syllabic>single</syllabic><text>D</text></lyric></note>
+      <notations><technical><fingering>5</fingering></technical></notations><lyric number="1" name="note-name" placement="below"><syllabic>single</syllabic><text>D</text></lyric></note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
       </barline>

@@ -17,9 +17,9 @@ uv sync
 uv run keylayers
 ```
 
-You get a table of your songs showing which versions each one has, and a menu with these entries:
+You get a table of your songs showing which versions each one has (including `partial` or `sparse` status), and a menu with these entries:
 
-- Build learning versions: pick the songs, then choose all versions or just note names (fast). For fingerings it also asks for hand size, which hands, and how many measures.
+- Build learning versions: pick the songs, choose all versions or just note names (fast), and pick **Full** (every note) or **Smart / Editorial** (landmarks & hand-position shifts). For fingerings it also asks for hand size (with approximate span), which hands, and how many measures.
 - Add a song: paste the path to a score (Windows paths work under WSL). It gets copied into `songs/<name>/`, and you can build it right away.
 - Open a score: opens any version of a song in MuseScore, or in your default app if MuseScore isn't found.
 - Open pianoplayer GUI: pianoplayer's own window, if you want its advanced options.
@@ -36,27 +36,30 @@ songs/the-scientist/
 └── the-scientist-fingered.musicxml            fingerings only
 ```
 
-Every version is built from the original, so going back a step just means opening a file with less on it. I'd go note names + fingerings, then fingerings, then the original. If you'd rather work out the fingering yourself, start from the note-names version instead.
+Every version is built from the original, so going back a step just means opening a file with less on it. I'd go note names + fingerings, then fingerings, then the original. If you'd rather work out the fingering yourself, start from the note-names version (which strips any pre-existing fingerings).
 
 Everything in `songs/` except folders starting with `example-` is gitignored, so your own scores stay on your machine.
 
-Note names (C, F♯, B♭…) go above each staff as tagged lyrics, so they never mix with the song's real lyrics. A chord gets one name per note, stacked with the highest on top. The held-over half of a tied note isn't labelled a second time.
+Note names (C, F♯, B♭…) go **above** the treble staff and **below** the bass staff as tagged lyrics, so they stay out of the way of real lyrics and dynamics between the staves. Chords get one deduplicated name per pitch, stacked with the highest on top. Tied continuation notes (including middle notes of 3+ note ties) aren't labelled a second time.
 
 ## Command line
 
 ```bash
-uv run keylayers the-scientist                 # build all versions of one song
-uv run keylayers --all                         # every song (skips what's already up to date)
-uv run keylayers the-scientist --names-only    # just the note-names version (no pianoplayer, instant)
-uv run keylayers the-scientist --hand-size S   # XXS XS S M L XL XXL
-uv run keylayers the-scientist -n 8            # finger only the first 8 measures (quick preview)
-uv run keylayers the-scientist -r              # right hand fingering only (-l for left)
-uv run keylayers the-scientist -f              # rebuild even if up to date
-uv run keylayers the-scientist -- -d 7 -b      # anything after -- goes straight to pianoplayer
-uv run keylayers --gui                         # pianoplayer's own GUI
+uv run keylayers the-scientist                   # build all versions of one song
+uv run keylayers --all                           # every song (skips what's already up to date)
+uv run keylayers the-scientist --names-only      # just the note-names version (no pianoplayer, instant)
+uv run keylayers the-scientist --sparse          # editorial mode: landmark note names + position-shift fingerings
+uv run keylayers the-scientist --sparse-names    # only label phrase starts, ledger lines, accidentals, leaps, new chords
+uv run keylayers the-scientist --sparse-fingerings # hide redundant stepwise 5-finger runs (keep shifts, crossings, chords)
+uv run keylayers the-scientist --hand-size L     # XXS XS S M (~17 cm) L (~21 cm) XL XXL
+uv run keylayers the-scientist -n 8              # finger only the first 8 measures (quick preview, marked partial)
+uv run keylayers the-scientist -r                # right hand fingering only (-l for left)
+uv run keylayers the-scientist -f                # rebuild even if up to date
+uv run keylayers the-scientist -- -d 7 -b        # anything after -- goes straight to pianoplayer
+uv run keylayers --gui                           # pianoplayer's own GUI
 ```
 
-keylayers rebuilds a version when the original score is newer than it or when you pass `-f`. It also rebuilds the fingered versions whenever you give a fingering option: `--hand-size`, `-r`, `-l`, `-n`, or pianoplayer args after `--`.
+keylayers rebuilds a version when the original score is newer than it, when you pass `-f`, when you switch between full and sparse modes, or when a previous partial preview (`-n`, `-r`, `-l`) is replaced by a full build.
 
 pianoplayer's own GUI (`--gui`) ignores the naming scheme above. It saves to whatever filename you pick, and the default is `output.xml` in `songs/`.
 
@@ -68,13 +71,13 @@ pianoplayer's own GUI (`--gui`) ignores the naming scheme above. It saves to wha
 | `.mscz`, `.mscx` | Only if a MuseScore binary is on your PATH (`mscore` or `musescore`) or you point `MUSESCORE=/path/to/mscore` at one. Otherwise, export to MusicXML from MuseScore |
 | `.mid`, `.midi` | No, because pianoplayer can't write MusicXML from MIDI. Import the MIDI into MuseScore and export it as MusicXML |
 
-### Fingerings already in your score
+### Fingerings, multi-voice scores, and validation
 
 If your original score already has some fingerings, pianoplayer keeps them, works the rest out around them, and shows them circled. A fingering written on a chord also applies to exact repeats of that chord until a different one comes along, which is how arrangers usually mean it. Those repeats show as plain numbers, so circled always means "written in the original".
 
 That's also how you fix a passage you don't like: add a fingering or two in MuseScore, save the original, and run keylayers again. One fingering on the first chord of a bar covers the whole bar if the chord repeats.
 
-keylayers also fills in a note pianoplayer left blank inside a repeated chord, copying the chord before it. Tied notes stay blank on purpose, since you're still holding them.
+Before running pianoplayer, keylayers normalizes multi-voice staves into onset-sorted, ascending-pitch chords and maps the solved fingerings back onto your untouched original score (so simultaneous melody + accompaniment voices are fingered together instead of conflicting). After pianoplayer runs, keylayers fills blank notes in repeated or partially-fingered chords and runs a sanity validator that warns you about any remaining impossible fingerings or unplayable single-hand spans (such as vocal melody cues folded onto a piano staff).
 
 ### Tips
 
@@ -88,4 +91,4 @@ Fingering long scores takes a while. A 2-page Bach invention takes about 45 s, a
 uv run pytest
 ```
 
-The tests cover note names (chords, voices, ties, accidentals, lyrics), the fingering fixes, and the committed example song. GitHub Actions runs them on every push.
+The tests cover note names (chords, voices, unisons, ties, accidentals, lyrics, bass placement, sparse landmarks), multi-voice normalization, fingering carry/completion/validation, sparse editorial fingerings, partial-build detection, and the committed example song. GitHub Actions runs them on every push.

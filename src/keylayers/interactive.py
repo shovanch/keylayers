@@ -14,6 +14,7 @@ from rich.console import Console
 from rich.table import Table
 
 from .cli import (
+    HAND_SIZE_HINTS,
     HAND_SIZES,
     MIDI_EXTS,
     SCORE_EXTS,
@@ -23,13 +24,12 @@ from .cli import (
     build_song,
     find_raw,
     launch_gui,
+    variant_meta,
     variant_path,
     variant_state,
 )
 
 console = Console()
-
-MARK = {"ok": "[green]✓[/]", "stale": "[yellow]outdated[/]", "missing": "[dim]·[/]"}
 
 
 def song_dirs(songs_dir: Path) -> list[Path]:
@@ -48,7 +48,34 @@ def needs_work(state: dict[str, str] | None) -> bool:
     return state is not None and any(v != "ok" for v in state.values())
 
 
-def show_songs(songs_dir: Path) -> list[tuple[Path, str, str]]:
+def format_cell(d: Path, key: str, st: str) -> str:
+    if st == "missing":
+        return "[dim]·[/]"
+    if st == "stale":
+        return "[yellow]outdated[/]"
+    meta = variant_meta(d, key) or {}
+    if st == "partial":
+        tags = []
+        if meta.get("measures"):
+            tags.append(f"{meta['measures']}m")
+        if meta.get("hands") == "right":
+            tags.append("RH")
+        elif meta.get("hands") == "left":
+            tags.append("LH")
+        suffix = f" ({', '.join(tags)})" if tags else ""
+        return f"[yellow]partial{suffix}[/]"
+    sparse_tags = []
+    if key in ("note-names", "note-names-fingered") and meta.get("sparse_names"):
+        sparse_tags.append("names")
+    if key in ("fingered", "note-names-fingered") and meta.get("sparse_fingerings"):
+        sparse_tags.append("fing")
+    if sparse_tags:
+        label = "sparse" if key != "note-names-fingered" or len(sparse_tags) == 2 else f"sparse {sparse_tags[0]}"
+        return f"[green]✓[/] [dim]{label}[/]"
+    return "[green]✓[/]"
+
+
+def show_songs(songs_dir: Path) -> list[tuple[Path, dict[str, str] | None, str]]:
     rows = [(d, *song_status(d)) for d in song_dirs(songs_dir)]
     if not rows:
         console.print(f"[dim]No songs yet in {songs_dir}. Choose 'Add a song' to get started.[/]")
@@ -62,7 +89,7 @@ def show_songs(songs_dir: Path) -> list[tuple[Path, str, str]]:
         if state is None:
             t.add_row(d.name, f"[red]{detail}[/]", *[""] * len(VARIANTS))
         else:
-            t.add_row(d.name, detail, *[MARK[state[k]] for k in VARIANTS])
+            t.add_row(d.name, detail, *[format_cell(d, k, state[k]) for k in VARIANTS])
     console.print(t)
     return rows
 
@@ -110,16 +137,66 @@ def ask_options() -> argparse.Namespace | None:
     opts = argparse.Namespace(
         force=True,  # songs were picked explicitly, so always rebuild them
         names_only=what == "names",
+        sparse=False,
+        sparse_names=False,
+        sparse_fingerings=False,
         hand_size=None,
         right_only=False,
         left_only=False,
         measures=None,
     )
+
     if opts.names_only:
+        detail = questionary.select(
+            "Note-name density?",
+            choices=[
+                Choice("Full (every played note)", "full"),
+                Choice("Landmarks only (phrase starts, ledger lines, accidentals, leaps, new chords)", "sparse"),
+            ],
+        ).ask()
+        if detail is None:
+            return None
+        opts.sparse_names = detail == "sparse"
         return opts
+
+    detail = questionary.select(
+        "Annotation density?",
+        choices=[
+            Choice("Full (every note — maximum help for starting out)", "full"),
+            Choice("Smart / Editorial (landmarks & hand-position shifts — best for sight-reading)", "sparse"),
+            Choice("Custom (choose note names & fingerings density separately)", "custom"),
+        ],
+    ).ask()
+    if detail is None:
+        return None
+    if detail == "sparse":
+        opts.sparse_names = True
+        opts.sparse_fingerings = True
+    elif detail == "custom":
+        n_mode = questionary.select(
+            "Note names?",
+            choices=[
+                Choice("Full (every played note)", False),
+                Choice("Landmarks only (ledger lines, accidentals, leaps, phrase starts)", True),
+            ],
+        ).ask()
+        if n_mode is None:
+            return None
+        f_mode = questionary.select(
+            "Fingerings?",
+            choices=[
+                Choice("Full (every played note)", False),
+                Choice("Editorial (shifts, crossings, chords, anchors — hides redundant stepwise runs)", True),
+            ],
+        ).ask()
+        if f_mode is None:
+            return None
+        opts.sparse_names = n_mode
+        opts.sparse_fingerings = f_mode
+
     hand_size = questionary.select(
         "Hand size?",
-        choices=[Choice(f"{s}{'  (default)' if s == 'M' else ''}", value=s) for s in HAND_SIZES],
+        choices=[Choice(f"{s:<3}  {HAND_SIZE_HINTS[s]}", value=s) for s in HAND_SIZES],
         default="M",
     ).ask()
     if hand_size is None:
@@ -149,16 +226,20 @@ def run_songs(dirs: list[Path], opts: argparse.Namespace) -> None:
         console.rule(f"[bold]{d.name}")
         try:
             msgs = build_song(d, opts, [])
-            results.append((d.name, True, "; ".join(msgs)))
+            results.append((d.name, True, msgs))
         except SongError as e:
-            results.append((d.name, False, str(e)))
+            results.append((d.name, False, [str(e)]))
         except KeyboardInterrupt:
-            results.append((d.name, False, "cancelled"))
+            results.append((d.name, False, ["cancelled"]))
             break
     console.rule()
-    for name, ok, msg in results:
+    for name, ok, msgs in results:
         mark = "[green]✔[/]" if ok else "[red]✘[/]"
-        console.print(f"{mark} [bold]{name}[/]: {msg}")
+        info = [m for m in msgs if not m.startswith("WARNING:")]
+        warns = [m for m in msgs if m.startswith("WARNING:")]
+        console.print(f"{mark} [bold]{name}[/]: {'; '.join(info)}")
+        for w in warns:
+            console.print(f"  [yellow]{w}[/]")
     console.print()
 
 

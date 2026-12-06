@@ -9,10 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # This repo uses SHA-256 object IDs, which actions/checkout can't fetch by commit,
-      # so clone the branch directly (the repo is public).
+      # so clone the head branch directly (supports both same-repo and fork PRs).
       - name: Clone
+        env:
+          CLONE_URL: ${{ github.event.pull_request.head.repo.clone_url || format('https://github.com/{0}.git', github.repository) }}
         run: |
-          git clone --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git clone --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" "$CLONE_URL" .
           git log -1 --format='%H %s'
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked

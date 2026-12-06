@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from keylayers.annotate import NOTE_NAME_TAG, _is_tie_continuation, onset_groups
-from keylayers.cli import SongError, build_song, find_raw, variant_path
+from keylayers.annotate import NOTE_NAME_TAG, _is_tie_continuation, onset_groups, validate_fingerings
+from keylayers.cli import SongError, build_song, find_raw, variant_path, variant_state
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "songs" / "example-bach-invention-4"
@@ -14,7 +14,17 @@ CIRCLED = set("①②③④⑤")
 
 
 def opts(**kw):
-    base = dict(force=False, names_only=False, hand_size=None, right_only=False, left_only=False, measures=None)
+    base = dict(
+        force=False,
+        names_only=False,
+        sparse=False,
+        sparse_names=False,
+        sparse_fingerings=False,
+        hand_size=None,
+        right_only=False,
+        left_only=False,
+        measures=None,
+    )
     base.update(kw)
     return Namespace(**base)
 
@@ -55,9 +65,52 @@ def test_build_song_end_to_end(tmp_path, score_path):
         assert variant_path(d, key).exists()
     assert build_song(d, opts(), []) == ["up to date (use -f to rebuild)"]
 
-    fing = list(ET.parse(variant_path(d, "fingered")).getroot().iter("note"))
-    f = [(n.find("./notations/technical/fingering").text if n.find("./notations/technical/fingering") is not None else None) for n in fing]
+    # Note-names-only strips pre-existing fingerings from the original score.
+    names_root = ET.parse(variant_path(d, "note-names")).getroot()
+    assert list(names_root.iter("fingering")) == []
+
+    # Multi-voice measure 2 (F4 + D4 and G4 + C4) must have zero impossible fingerings.
+    # (Note: pianoplayer 3.0.2 with -d 5 drops 4 tail notes; the validator reports those as warnings.)
+    fing_root = ET.parse(variant_path(d, "fingered")).getroot()
+    assert [i for i in validate_fingerings(fing_root) if i.kind in {"duplicate", "inverted"}] == []
+
+    fing = list(fing_root.iter("note"))
+    f = [
+        (n.find("./notations/technical/fingering").text if n.find("./notations/technical/fingering") is not None else None)
+        for n in fing
+    ]
     assert f[0:3] == ["①", "②", "④"]  # written in the original: circled
+
+
+def test_partial_build_marked_partial_and_rebuilt_on_full(tmp_path, score_path):
+    d = tmp_path / "songs" / "tiny"
+    d.mkdir(parents=True)
+    shutil.copy(score_path, d / "tiny.musicxml")
+
+    build_song(d, opts(measures=1), ["-d", "5"])
+    st = variant_state(d)
+    assert st["note-names"] == "ok"
+    assert st["fingered"] == "partial"
+    assert st["note-names-fingered"] == "partial"
+
+    # Full build without -f automatically replaces the partial preview.
+    msgs = build_song(d, opts(), ["-d", "5"])
+    assert any("fingered.musicxml" in m for m in msgs)
+    assert variant_state(d) == {"note-names-fingered": "ok", "note-names": "ok", "fingered": "ok"}
+
+
+def test_sparse_mode_switches_and_rebuilds(tmp_path, score_path):
+    d = tmp_path / "songs" / "tiny"
+    d.mkdir(parents=True)
+    shutil.copy(score_path, d / "tiny.musicxml")
+
+    build_song(d, opts(), ["-d", "5"])
+    full_names = len([l for l in ET.parse(variant_path(d, "note-names")).getroot().iter("lyric") if l.get("name") == NOTE_NAME_TAG])
+
+    msgs = build_song(d, opts(sparse=True), ["-d", "5"])
+    assert any("sparse" in m for m in msgs)
+    sparse_names = len([l for l in ET.parse(variant_path(d, "note-names")).getroot().iter("lyric") if l.get("name") == NOTE_NAME_TAG])
+    assert 0 < sparse_names < full_names
 
 
 # ---------- the committed example stays consistent ----------
@@ -85,8 +138,13 @@ def example():
 def test_example_music_unchanged(example):
     def sig(n):
         p = n.find("pitch")
-        return (None if p is None else (p.findtext("step"), p.findtext("alter"), p.findtext("octave")),
-                n.findtext("duration"), n.findtext("staff"), n.findtext("voice"), n.find("chord") is not None)
+        return (
+            None if p is None else (p.findtext("step"), p.findtext("alter"), p.findtext("octave")),
+            n.findtext("duration"),
+            n.findtext("staff"),
+            n.findtext("voice"),
+            n.find("chord") is not None,
+        )
     orig = [sig(n) for n in example["original"].iter("note")]
     for key in ("fingered", "names", "both"):
         assert [sig(n) for n in example[key].iter("note")] == orig, key
@@ -108,6 +166,10 @@ def test_example_names_cover_every_played_note_once(example):
         for g in onset_groups(m):
             carriers = [n for n in g if _names(n)]
             assert len(carriers) <= 1, f"two name stacks at one moment in bar {m.get('number')}"
+
+
+def test_example_fingerings_valid(example):
+    assert validate_fingerings(example["fingered"]) == []
 
 
 def test_example_circled_only_where_original_had_fingering(example):
