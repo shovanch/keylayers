@@ -167,43 +167,108 @@ def _set_fingering(note: ET.Element, text: str) -> None:
 _UNCIRCLE = {c: str(i) for i, c in enumerate("①②③④⑤", start=1)}
 
 
+def _chords(part: ET.Element):
+    """Yield ((staff, voice), [notes]) for every non-grace pitched chord (or single note) of a part, in order."""
+    for measure in part.iter("measure"):
+        chords: list[list[ET.Element]] = []
+        for n in measure.findall("note"):
+            if n.find("pitch") is None or n.find("grace") is not None:
+                continue
+            if n.find("chord") is not None and chords:
+                chords[-1].append(n)
+            else:
+                chords.append([n])
+        for chord in chords:
+            yield (chord[0].findtext("staff", "1"), chord[0].findtext("voice", "1")), chord
+
+
+TAIL_GUARD = 12
+
+
+def propagate_written(root: ET.Element) -> list[int]:
+    """Carry fingerings written in the score forward onto exact repeats of the same chord
+    (same staff and voice), until a different chord comes along. This is the usual engraving
+    convention: a fingering written once holds until the hand position changes.
+    Tied continuation notes are skipped. Returns the document-order indices of filled notes.
+
+    The last TAIL_GUARD notes of each staff are left alone: pianoplayer (3.0.2) re-uses a stale
+    look-ahead window near the end of a hand, and an anchor there makes it leave notes blank."""
+    index = {id(n): i for i, n in enumerate(root.iter("note"))}
+    filled: list[int] = []
+    for part in root.iter("part"):
+        per_staff: dict[str, list[ET.Element]] = {}
+        for n in part.iter("note"):
+            if n.find("pitch") is not None and n.find("grace") is None:
+                per_staff.setdefault(n.findtext("staff", "1"), []).append(n)
+        tail = {id(n) for notes in per_staff.values() for n in (notes[-TAIL_GUARD:] if TAIL_GUARD > 0 else [])}
+        shapes: dict[tuple, tuple[frozenset, dict]] = {}
+        for k, chord in _chords(part):
+            pitches = {_pitch_key(n): n for n in chord}
+            written = {pk: _fingering(n) for pk, n in pitches.items() if _fingering(n)}
+            if written:
+                shapes[k] = (frozenset(pitches), written)
+                continue
+            shape = shapes.get(k)
+            if shape and shape[0] == frozenset(pitches):
+                for pk, finger in shape[1].items():
+                    n = pitches[pk]
+                    if not _is_tie_continuation(n) and id(n) not in tail:
+                        _set_fingering(n, _UNCIRCLE.get(finger, finger))
+                        filled.append(index[id(n)])
+            else:
+                shapes.pop(k, None)
+    return filled
+
+
+def uncircle(root: ET.Element, indices: list[int]) -> None:
+    """pianoplayer draws every pre-existing fingering circled. Turn the ones we carried
+    forward back into plain numbers, so circled means written in the original."""
+    wanted = set(indices)
+    for i, n in enumerate(root.iter("note")):
+        if i in wanted:
+            for f in n.findall("./notations/technical/fingering"):
+                f.text = _UNCIRCLE.get(f.text, f.text)
+
+
 def fill_repeated_chords(root: ET.Element) -> int:
     """pianoplayer often leaves one note of a repeated identical chord unfingered.
     Copy the fingering from the previous chord (same staff and voice) when it has exactly
     the same pitches and is fully fingered. Tied continuation notes are left blank."""
     filled = 0
     for part in root.iter("part"):
-        prev: dict[tuple, dict] = {}
-        for measure in part.iter("measure"):
-            chords: list[list[ET.Element]] = []
-            for n in measure.findall("note"):
-                if n.find("pitch") is None or n.find("grace") is not None:
-                    continue
-                if n.find("chord") is not None and chords:
-                    chords[-1].append(n)
-                else:
-                    chords.append([n])
-            for chord in chords:
-                k = (chord[0].findtext("staff", "1"), chord[0].findtext("voice", "1"))
-                pitches = {_pitch_key(n): n for n in chord}
-                last = prev.get(k)
-                if last and set(last) == set(pitches):
-                    for pk, n in pitches.items():
-                        if _fingering(n) is None and not _is_tie_continuation(n):
-                            _set_fingering(n, _UNCIRCLE.get(last[pk], last[pk]))
-                            filled += 1
-                if all(_fingering(n) for n in chord):
-                    prev[k] = {pk: _fingering(n) for pk, n in pitches.items()}
-                elif not (last and set(last) == set(pitches)):
-                    prev[k] = None  # a different, incomplete chord breaks the chain
+        prev: dict[tuple, dict | None] = {}
+        for k, chord in _chords(part):
+            pitches = {_pitch_key(n): n for n in chord}
+            last = prev.get(k)
+            same = bool(last) and set(last) == set(pitches)
+            if same:
+                for pk, n in pitches.items():
+                    if _fingering(n) is None and not _is_tie_continuation(n):
+                        _set_fingering(n, _UNCIRCLE.get(last[pk], last[pk]))
+                        filled += 1
+            if all(_fingering(n) for n in chord):
+                prev[k] = {pk: _fingering(n) for pk, n in pitches.items()}
+            elif not same:
+                prev[k] = None  # a different, incomplete chord breaks the chain
     return filled
 
 
-def repair_fingerings(path: Path) -> int:
+def prepare_input(src: Path, dst: Path) -> list[int]:
+    """Write pianoplayer's input: the score with written fingerings carried forward."""
+    header, tree = load(src)
+    filled = propagate_written(tree.getroot())
+    save(dst, header, tree)
+    return filled
+
+
+def finish_output(path: Path, carried: list[int], expected_notes: int) -> int:
+    """Post-process pianoplayer's output in place. Returns how many blanks were filled."""
     header, tree = load(path)
-    n = fill_repeated_chords(tree.getroot())
-    if n:
-        save(path, header, tree)
+    root = tree.getroot()
+    if sum(1 for _ in root.iter("note")) == expected_notes:
+        uncircle(root, carried)
+    n = fill_repeated_chords(root)
+    save(path, header, tree)
     return n
 
 

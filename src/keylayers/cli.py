@@ -143,9 +143,16 @@ def variant_state(song_dir: Path) -> dict[str, str]:
     return state
 
 
-def run_pianoplayer(src: Path, out: Path, args: argparse.Namespace, extra: list[str], tmpdir: Path) -> int:
+def run_pianoplayer(src: Path, out: Path, args: argparse.Namespace, extra: list[str], tmpdir: Path) -> tuple[int, int]:
+    """Run pianoplayer on src and write out. Returns (fingerings, fingerings carried forward)."""
+    from .annotate import finish_output, load, prepare_input
+
     tmp_out = tmpdir / out.name
-    cmd = [pianoplayer_exe(), str(src.resolve()), "-o", str(tmp_out)]
+    prepared = tmpdir / "in" / (src.stem + ".musicxml")
+    prepared.parent.mkdir(exist_ok=True)
+    carried = prepare_input(src, prepared)
+    expected_notes = sum(1 for _ in load(prepared)[1].getroot().iter("note"))
+    cmd = [pianoplayer_exe(), str(prepared), "-o", str(tmp_out)]
     if args.hand_size:
         cmd += ["--hand-size", args.hand_size]
     if args.right_only:
@@ -161,14 +168,12 @@ def run_pianoplayer(src: Path, out: Path, args: argparse.Namespace, extra: list[
         raise SongError(f"pianoplayer exited with code {res.returncode}")
     if not tmp_out.exists():
         raise SongError("pianoplayer finished but wrote no output")
-    from .annotate import repair_fingerings
-
-    repair_fingerings(tmp_out)
+    finish_output(tmp_out, carried, expected_notes)
     n = tmp_out.read_text(encoding="utf-8", errors="replace").count("<fingering")
     if n == 0:
         raise SongError("output contains no fingerings (check the score has piano staves)")
     shutil.move(str(tmp_out), out)
-    return n
+    return n, len(carried)
 
 
 def build_song(song_dir: Path, args: argparse.Namespace, extra: list[str]) -> list[str]:
@@ -191,8 +196,9 @@ def build_song(song_dir: Path, args: argparse.Namespace, extra: list[str]) -> li
         # Changing fingering options means the existing fingered file no longer matches: rebuild it.
         fingering_opts = bool(args.hand_size or args.right_only or args.left_only or args.measures or extra)
         if not args.names_only and (args.force or fingering_opts or not newer(fing_out, raw)):
-            n = run_pianoplayer(src, fing_out, args, extra, tmpdir)
-            msgs.append(f"wrote {fing_out.name} ({n} fingerings)")
+            n, carried = run_pianoplayer(src, fing_out, args, extra, tmpdir)
+            note = f", {carried} carried forward from written fingerings" if carried else ""
+            msgs.append(f"wrote {fing_out.name} ({n} fingerings{note})")
 
         if newer(fing_out, raw) and (args.force or not newer(both_out, fing_out) or both_out.stat().st_mtime < fing_out.stat().st_mtime):
             n = write_note_names(fing_out, both_out)

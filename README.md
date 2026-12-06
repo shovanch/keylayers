@@ -68,10 +68,24 @@ pianoplayer's own GUI (`--gui`) ignores the naming scheme above. It saves to wha
 | `.mscz`, `.mscx` | Only if a MuseScore binary is on your PATH (`mscore` or `musescore`) or you point `MUSESCORE=/path/to/mscore` at one. Otherwise, export to MusicXML from MuseScore |
 | `.mid`, `.midi` | No, because pianoplayer can't write MusicXML from MIDI. Import the MIDI into MuseScore and export it as MusicXML |
 
-### Tips
+### Fingerings already in your score
 
-If your original score already has some fingerings, pianoplayer keeps them, works the rest out around them, and shows them circled. That's also how you fix a passage you don't like: add a few fingers in MuseScore, save the original, and run keylayers again.
+If your original score already has some fingerings, pianoplayer keeps them, works the rest out around them, and shows them circled. A fingering written on a chord also applies to exact repeats of that chord until a different one comes along, which is how arrangers usually mean it. Those repeats show as plain numbers, so circled always means "written in the original".
+
+That's also how you fix a passage you don't like: add a fingering or two in MuseScore, save the original, and run keylayers again. One fingering on the first chord of a bar covers the whole bar if the chord repeats.
+
+keylayers also fills in a note pianoplayer left blank inside a repeated chord, copying the chord before it. Tied notes stay blank on purpose, since you're still holding them.
+
+### Tips
 
 With a vocal or guitar part above the piano, pianoplayer may finger the wrong staves. Either delete the extra parts before you export, or set the routing yourself: `uv run keylayers song -- --manual-routing -rpart 1 -lpart 1 --rstaff 1 --lstaff 2`.
 
 Fingering long scores takes a while. A 2-page Bach invention takes about 45 s, and a full Mozart sonata movement about 2 minutes, so try `-n 8` first for a quick preview.
+
+## Development
+
+```bash
+uv run pytest
+```
+
+The tests cover note names (chords, voices, ties, accidentals, lyrics), the fingering fixes, and the committed example song. GitHub Actions runs them on every push.
