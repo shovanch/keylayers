@@ -1090,7 +1090,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        </notations>
+        <technical><fingering>5</fingering></technical></notations>
       </note>
     </measure>
     
@@ -1108,7 +1108,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        </notations>
+        <technical><fingering>5</fingering></technical></notations>
       </note>
     </measure>
     
@@ -4529,7 +4529,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        </notations>
+        <technical><fingering>1</fingering></technical></notations>
       </note>
     </measure>
     
@@ -4547,7 +4547,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        </notations>
+        <technical><fingering>1</fingering></technical></notations>
       </note>
     </measure>
     
@@ -4565,7 +4565,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        </notations>
+        <technical><fingering>1</fingering></technical></notations>
       </note>
     </measure>
     
@@ -4583,7 +4583,7 @@
         <notations>
           <tied type="stop" />
           <tied type="start" />
-        </notations>
+        <technical><fingering>1</fingering></technical></notations>
       </note>
     </measure>
     

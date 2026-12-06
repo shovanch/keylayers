@@ -1,4 +1,4 @@
-"""Interactive menu for scaffold (runs when you call `scaffold` with no arguments in a terminal)."""
+"""Interactive menu for keylayers (runs when you call `keylayers` with no arguments in a terminal)."""
 
 from __future__ import annotations
 
@@ -269,7 +269,7 @@ def open_menu(songs_dir: Path) -> None:
 
 def run(songs_dir: Path) -> int:
     songs_dir.mkdir(parents=True, exist_ok=True)
-    console.print("[bold]🎹 piano-scaffold[/] [dim](pianoplayer wrapper; Ctrl-C to go back)[/]\n")
+    console.print("[bold]🎹 keylayers[/] [dim](pianoplayer wrapper; Ctrl-C to go back)[/]\n")
     while True:
         show_songs(songs_dir)
         action = questionary.select(

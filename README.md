@@ -1,6 +1,6 @@
-# piano-scaffold
+# keylayers
 
-You put a piano score in a folder, and piano-scaffold makes copies of it with note names, fingerings, or both written in. Learn from the version with the most help, then switch to one with less, until you're reading the original. Fingerings come from [pianoplayer](https://github.com/marcomusy/pianoplayer), and [uv](https://docs.astral.sh/uv/) installs everything.
+You put a piano score in a folder, and keylayers makes copies of it with note names, fingerings, or both written in. Learn from the version with the most help, then switch to one with less, until you're reading the original. Fingerings come from [pianoplayer](https://github.com/marcomusy/pianoplayer), and [uv](https://docs.astral.sh/uv/) installs everything.
 
 ## Setup
 
@@ -14,7 +14,7 @@ uv sync
 ## Interactive
 
 ```bash
-uv run scaffold
+uv run keylayers
 ```
 
 You get a table of your songs showing which versions each one has, and a menu with these entries:
@@ -45,18 +45,18 @@ Note names (C, F♯, B♭…) go above each staff as tagged lyrics, so they neve
 ## Command line
 
 ```bash
-uv run scaffold the-scientist                 # build all versions of one song
-uv run scaffold --all                         # every song (skips what's already up to date)
-uv run scaffold the-scientist --names-only    # just the note-names version (no pianoplayer, instant)
-uv run scaffold the-scientist --hand-size S   # XXS XS S M L XL XXL
-uv run scaffold the-scientist -n 8            # finger only the first 8 measures (quick preview)
-uv run scaffold the-scientist -r              # right hand fingering only (-l for left)
-uv run scaffold the-scientist -f              # rebuild even if up to date
-uv run scaffold the-scientist -- -d 7 -b      # anything after -- goes straight to pianoplayer
-uv run scaffold --gui                         # pianoplayer's own GUI
+uv run keylayers the-scientist                 # build all versions of one song
+uv run keylayers --all                         # every song (skips what's already up to date)
+uv run keylayers the-scientist --names-only    # just the note-names version (no pianoplayer, instant)
+uv run keylayers the-scientist --hand-size S   # XXS XS S M L XL XXL
+uv run keylayers the-scientist -n 8            # finger only the first 8 measures (quick preview)
+uv run keylayers the-scientist -r              # right hand fingering only (-l for left)
+uv run keylayers the-scientist -f              # rebuild even if up to date
+uv run keylayers the-scientist -- -d 7 -b      # anything after -- goes straight to pianoplayer
+uv run keylayers --gui                         # pianoplayer's own GUI
 ```
 
-scaffold rebuilds a version when the original score is newer than it or when you pass `-f`. It also rebuilds the fingered versions whenever you give a fingering option: `--hand-size`, `-r`, `-l`, `-n`, or pianoplayer args after `--`.
+keylayers rebuilds a version when the original score is newer than it or when you pass `-f`. It also rebuilds the fingered versions whenever you give a fingering option: `--hand-size`, `-r`, `-l`, `-n`, or pianoplayer args after `--`.
 
 pianoplayer's own GUI (`--gui`) ignores the naming scheme above. It saves to whatever filename you pick, and the default is `output.xml` in `songs/`.
 
@@ -70,8 +70,8 @@ pianoplayer's own GUI (`--gui`) ignores the naming scheme above. It saves to wha
 
 ### Tips
 
-If your original score already has some fingerings, pianoplayer keeps them, works the rest out around them, and shows them circled. That's also how you fix a passage you don't like: add a few fingers in MuseScore, save the original, and run scaffold again.
+If your original score already has some fingerings, pianoplayer keeps them, works the rest out around them, and shows them circled. That's also how you fix a passage you don't like: add a few fingers in MuseScore, save the original, and run keylayers again.
 
-With a vocal or guitar part above the piano, pianoplayer may finger the wrong staves. Either delete the extra parts before you export, or set the routing yourself: `uv run scaffold song -- --manual-routing -rpart 1 -lpart 1 --rstaff 1 --lstaff 2`.
+With a vocal or guitar part above the piano, pianoplayer may finger the wrong staves. Either delete the extra parts before you export, or set the routing yourself: `uv run keylayers song -- --manual-routing -rpart 1 -lpart 1 --rstaff 1 --lstaff 2`.
 
 Fingering long scores takes a while. A 2-page Bach invention takes about 45 s, and a full Mozart sonata movement about 2 minutes, so try `-n 8` first for a quick preview.

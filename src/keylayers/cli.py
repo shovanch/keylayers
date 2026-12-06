@@ -1,4 +1,4 @@
-"""scaffold: build learning versions of every song in songs/<name>/.
+"""keylayers: build learning versions of every song in songs/<name>/.
 
     songs/the-scientist/the-scientist.mxl                         <- your original score (any name)
     songs/the-scientist/the-scientist-note-names.musicxml         <- note names
@@ -161,6 +161,9 @@ def run_pianoplayer(src: Path, out: Path, args: argparse.Namespace, extra: list[
         raise SongError(f"pianoplayer exited with code {res.returncode}")
     if not tmp_out.exists():
         raise SongError("pianoplayer finished but wrote no output")
+    from .annotate import repair_fingerings
+
+    repair_fingerings(tmp_out)
     n = tmp_out.read_text(encoding="utf-8", errors="replace").count("<fingering")
     if n == 0:
         raise SongError("output contains no fingerings (check the score has piano staves)")
@@ -205,11 +208,11 @@ def main(argv: list[str] | None = None) -> int:
         argv, extra = argv[:i], argv[i + 1:]
 
     p = argparse.ArgumentParser(
-        prog="scaffold",
+        prog="keylayers",
         description="Build learning versions of the scores in songs/<name>/: "
         "<name>-note-names, <name>-note-names-fingered and <name>-fingered (.musicxml). "
         "With no arguments in a terminal, opens an interactive menu.",
-        epilog="Anything after '--' is passed straight to pianoplayer, e.g. scaffold the-scientist -- -d 7 -b",
+        epilog="Anything after '--' is passed straight to pianoplayer, e.g. keylayers the-scientist -- -d 7 -b",
     )
     p.add_argument("songs", nargs="*", help="song folder names (default: interactive menu in a terminal, else all songs)")
     p.add_argument("-a", "--all", action="store_true", help="process every song without the interactive menu")

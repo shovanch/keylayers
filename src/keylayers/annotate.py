@@ -97,19 +97,12 @@ def add_note_names(root: ET.Element, placement: str = "above") -> int:
     offset = max(real, default=0)
     count = 0
     for measure in root.iter("measure"):
-        groups: list[list[ET.Element]] = []
-        for note in measure.findall("note"):
-            if note.find("pitch") is None:
-                continue
-            if note.find("chord") is not None and groups:
-                groups[-1].append(note)
-            else:
-                groups.append([note])
-        for group in groups:
+        for group in onset_groups(measure):
             pitched = [n for n in group if not _is_tie_continuation(n)]
             if not pitched:
                 continue
-            target = group[0]  # chord members after the first carry <chord/>; label the base note
+            # One stack per staff per moment, attached to the lowest-numbered voice.
+            target = min(group, key=lambda n: int(n.findtext("voice", "1") or 1))
             for i, note in enumerate(sorted(pitched, key=_pitch_key, reverse=True), start=1):
                 lyric = ET.Element("lyric", {"number": str(offset + i), "name": NOTE_NAME_TAG, "placement": placement})
                 ET.SubElement(lyric, "syllabic").text = "single"
@@ -117,6 +110,101 @@ def add_note_names(root: ET.Element, placement: str = "above") -> int:
                 _insert_lyric(target, lyric)
                 count += 1
     return count
+
+
+def onset_groups(measure: ET.Element) -> list[list[ET.Element]]:
+    """Group the pitched notes of a measure by (staff, start time), across voices.
+    Grace notes each get their own group."""
+    groups: dict[tuple, list[ET.Element]] = {}
+    time = last_onset = 0
+    for el in measure:
+        if el.tag == "backup":
+            time -= int(el.findtext("duration", "0") or 0)
+        elif el.tag == "forward":
+            time += int(el.findtext("duration", "0") or 0)
+        elif el.tag == "note":
+            is_grace = el.find("grace") is not None
+            if el.find("chord") is not None:
+                onset = last_onset
+            else:
+                onset = time
+                if not is_grace:
+                    time += int(el.findtext("duration", "0") or 0)
+            last_onset = onset
+            if el.find("pitch") is None:
+                continue
+            key = (el.findtext("staff", "1"), onset, ("grace", id(el)) if is_grace and el.find("chord") is None else None)
+            if is_grace and el.find("chord") is not None:
+                # chord member of a grace chord: join the previous grace group
+                key = next((k for k in reversed(groups) if k[2] and k[1] == onset), key)
+            groups.setdefault(key, []).append(el)
+    return list(groups.values())
+
+
+# ---------- fingering repair ----------
+
+def _fingering(note: ET.Element) -> str | None:
+    f = note.find("./notations/technical/fingering")
+    return f.text if f is not None else None
+
+
+def _set_fingering(note: ET.Element, text: str) -> None:
+    notations = note.find("notations")
+    if notations is None:
+        notations = ET.Element("notations")
+        for i, child in enumerate(list(note)):
+            if child.tag in {"lyric", "play", "listen"}:
+                note.insert(i, notations)
+                break
+        else:
+            note.append(notations)
+    technical = notations.find("technical")
+    if technical is None:
+        technical = ET.SubElement(notations, "technical")
+    ET.SubElement(technical, "fingering").text = text
+
+
+_UNCIRCLE = {c: str(i) for i, c in enumerate("①②③④⑤", start=1)}
+
+
+def fill_repeated_chords(root: ET.Element) -> int:
+    """pianoplayer often leaves one note of a repeated identical chord unfingered.
+    Copy the fingering from the previous chord (same staff and voice) when it has exactly
+    the same pitches and is fully fingered. Tied continuation notes are left blank."""
+    filled = 0
+    for part in root.iter("part"):
+        prev: dict[tuple, dict] = {}
+        for measure in part.iter("measure"):
+            chords: list[list[ET.Element]] = []
+            for n in measure.findall("note"):
+                if n.find("pitch") is None or n.find("grace") is not None:
+                    continue
+                if n.find("chord") is not None and chords:
+                    chords[-1].append(n)
+                else:
+                    chords.append([n])
+            for chord in chords:
+                k = (chord[0].findtext("staff", "1"), chord[0].findtext("voice", "1"))
+                pitches = {_pitch_key(n): n for n in chord}
+                last = prev.get(k)
+                if last and set(last) == set(pitches):
+                    for pk, n in pitches.items():
+                        if _fingering(n) is None and not _is_tie_continuation(n):
+                            _set_fingering(n, _UNCIRCLE.get(last[pk], last[pk]))
+                            filled += 1
+                if all(_fingering(n) for n in chord):
+                    prev[k] = {pk: _fingering(n) for pk, n in pitches.items()}
+                elif not (last and set(last) == set(pitches)):
+                    prev[k] = None  # a different, incomplete chord breaks the chain
+    return filled
+
+
+def repair_fingerings(path: Path) -> int:
+    header, tree = load(path)
+    n = fill_repeated_chords(tree.getroot())
+    if n:
+        save(path, header, tree)
+    return n
 
 
 # ---------- file-level ----------
